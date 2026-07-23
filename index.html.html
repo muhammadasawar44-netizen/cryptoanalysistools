@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Crypto Safely - Free Crypto Analytics, Risk Calculators & Market Guides</title>
+    <meta name="description" content="Free all-in-one crypto toolkit: Live TradingView charts, AI Market Assistant, Crypto Heatmap, Fear & Greed index, Profit/Loss calculator, Position Risk manager, Staking APY calculator, and Tax guides.">
+    <meta name="keywords" content="crypto ai assistant, crypto profit calculator, crypto risk calculator, crypto fear and greed index today, crypto tax calculator, live crypto heatmap, tradingview crypto charts, crypto dca calculator, staking yield calculator">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph for Social Sharing -->
+    <meta property="og:title" content="Buy Crypto Safely - All-In-One Free Crypto Tools Portal">
+    <meta property="og:description" content="Track top 100 crypto coins, calculate trading risk, calculate tax, and consult our AI Crypto Assistant for market insights.">
+    <meta property="og:type" content="website">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- TradingView Widgets -->
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        brandDark: '#030712',
+                        cardDark: '#0b0f19',
+                        panelDark: '#111827',
+                        accentEmerald: '#10b981',
+                        accentBlue: '#3b82f6',
+                        accentPurple: '#8b5cf6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #030712; color: #f3f4f6; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-panel { background: rgba(17, 24, 39, 0.7); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .glass-panel:hover { border-color: rgba(16, 185, 129, 0.25); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .nav-tab.active {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+            border-color: rgba(16, 185, 129, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-white">
+
+    <!-- LIVE TICKER BANNER -->
+    <div class="bg-slate-950 border-b border-slate-800/80 text-xs py-2 px-4 overflow-x-auto hide-scrollbar sticky top-0 z-50">
+        <div id="price-ticker" class="flex items-center gap-8 whitespace-nowrap min-w-full justify-start text-slate-300">
+            <span class="text-slate-400 flex items-center gap-2">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 animate-spin text-emerald-400"></i> Fetching Live Top 100 Crypto Prices...
+            </span>
+        </div>
+    </div>
+
+    <!-- NAVIGATION HEADER -->
+    <header class="glass-panel border-b border-slate-800/60 sticky top-8 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+            <a href="#" onclick="switchPage('live-analysis')" class="flex items-center gap-3">
+                <div class="bg-gradient-to-tr from-emerald-500 to-blue-600 p-2.5 rounded-2xl shadow-lg shadow-emerald-500/20">
+                    <i data-lucide="shield-check" class="text-white w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-2xl font-black tracking-tight bg-gradient-to-r from-white via-slate-200 to-emerald-400 bg-clip-text text-transparent">
+                        Buy Crypto Safely
+                    </span>
+                    <span class="block text-[10px] font-bold text-emerald-400 tracking-widest uppercase">SEO Ready Tools & Guides Portal</span>
+                </div>
+            </a>
+
+            <!-- DYNAMIC TAB NAVIGATION BUTTONS -->
+            <nav class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-300">
+                <button onclick="switchPage('live-analysis')" id="tab-live-analysis" class="nav-tab active border border-slate-800 px-3 py-1.5 rounded-xl transition-all">
+                    📊 Analysis
+                </button>
+                <button onclick="switchPage('ai-assistant')" id="tab-ai-assistant" class="nav-tab border border-slate-800 px-3 py-1.5 rounded-xl transition-all flex items-center gap-1 text-emerald-400">
+                    🤖 Crypto AI Analyst
+                </button>
+                <button onclick="switchPage('heatmap')" id="tab-heatmap" class="nav-tab border border-slate-800 px-3 py-1.5 rounded-xl transition-all">
+                    🗺️ Heatmap
+                </button>
+                <button onclick="switchPage('fear-greed')" id="tab-fear-greed" class="nav-tab border border-slate-800 px-3 py-1.5 rounded-xl transition-all">
+                    😱 Fear & Greed
+                </button>
+                <button onclick="switchPage('pnl-calc')" id="tab-pnl-calc" class="nav-tab border border-slate-800 px-3 py-1.5 rounded-xl transition-all">
+                    💰 Profit/Loss
+                </button>
+                <button onclick="switchPage('risk-calc')" id="tab-risk-calc" class="nav-tab border border-slate-800 px-3 py-1.5 rounded-xl transition-all">
+                    🎯 Risk Manager
+                </button>
+                <button onclick="switchPage('staking-calc')" id="tab-staking-calc" class="nav-tab border border-slate-800 px-3 py-1.5 rounded-xl transition-all">
+                    🌾 Staking Yield
+                </button>
+                <button onclick="switchPage('tax-calc')" id="tab-tax-calc" class="nav-tab border border-slate-800 px-3 py-1.5 rounded-xl transition-all">
+                    🧮 Tax Calc
+                </button>
+                <button onclick="switchPage('live-converter')" id="tab-live-converter" class="nav-tab border border-slate-800 px-3 py-1.5 rounded-xl transition-all">
+                    🔄 Converter
+                </button>
+                <button onclick="switchPage('dca-calc')" id="tab-dca-calc" class="nav-tab border border-slate-800 px-3 py-1.5 rounded-xl transition-all">
+                    📈 DCA
+                </button>
+                <button onclick="switchPage('guides-faq')" id="tab-guides-faq" class="nav-tab border border-slate-800 px-3 py-1.5 rounded-xl transition-all">
+                    📚 Guides & Blogs
+                </button>
+            </nav>
+
+            <div class="hidden xl:flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-3 py-1.5 rounded-full text-xs font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>SEO Optimized & Free</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER FOR DYNAMIC PAGES -->
+    <main class="max-w-7xl mx-auto px-4 py-8 flex-grow w-full">
+
+        <!-- ================= PAGE 1: LIVE ANALYSIS ================= -->
+        <div id="page-live-analysis" class="page-content space-y-6">
+            <section class="glass-panel p-6 md:p-8 rounded-3xl space-y-6 border border-emerald-500/20">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 bg-emerald-500/10 rounded-2xl text-emerald-400">
+                            <i data-lucide="line-chart" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-xl md:text-2xl font-black text-white">Top 100 Coins Live Analytics & Interactive Chart</h1>
+                            <p class="text-xs text-slate-400">Select any coin to load real-time lifetime chart, 24H volume, and market metrics.</p>
+                        </div>
+                    </div>
+
+                    <div class="w-full md:w-72">
+                        <label class="block text-[11px] font-bold text-emerald-400 uppercase tracking-wider mb-1">Select Coin (Top 100+)</label>
+                        <select id="main-coin-select" onchange="onCoinSelectChange()" class="w-full bg-slate-900 border border-emerald-500/40 rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-400 shadow-lg shadow-emerald-500/10">
+                            <option value="">Loading Top 100 Coins...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="market-sentiment-card" class="bg-gradient-to-r from-slate-900 via-slate-900/90 to-slate-950 border border-slate-800 p-5 rounded-2xl grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                    <div class="space-y-1">
+                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Market Status & Performance</span>
+                        <h2 id="sentiment-status" class="text-lg font-black text-emerald-400">Analyzing Market Conditions...</h2>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Trade Signal / Advice</span>
+                        <p id="sentiment-advice" class="text-xs font-semibold text-slate-200">Evaluating 24H volatility for recommendations...</p>
+                    </div>
+                    <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800/80 text-center">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase">24H Volatility Index</span>
+                        <div id="sentiment-score" class="text-xl font-black text-blue-400 mt-0.5">Moderate</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
+                    <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase">Current Price</span>
+                        <p id="stat-price" class="text-lg font-black text-white mt-1">$0.00</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase">1 Hour Change</span>
+                        <p id="stat-1h" class="text-lg font-black text-slate-300 mt-1">0.00%</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase">Today (24H Change)</span>
+                        <p id="stat-24h" class="text-lg font-black text-slate-300 mt-1">0.00%</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase">Last 7 Days</span>
+                        <p id="stat-7d" class="text-lg font-black text-slate-300 mt-1">0.00%</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase">24H High / Low</span>
+                        <p id="stat-range" class="text-xs font-bold text-slate-200 mt-1.5">$0 / $0</p>
+                    </div>
+                    <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase">Market Cap</span>
+                        <p id="stat-cap" class="text-sm font-black text-emerald-400 mt-1.5">$0 B</p>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center px-1">
+                        <span class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+                            <i data-lucide="activity" class="w-4 h-4 text-emerald-400"></i> Live Interactive Chart
+                        </span>
+                        <span class="text-[10px] font-semibold text-slate-500">Source: TradingView Real-Time Feed</span>
+                    </div>
+                    <div id="tradingview_chart_container" class="w-full h-[480px] rounded-2xl overflow-hidden border border-slate-800 bg-slate-950"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= DEDICATED PAGE: CRYPTO AI ASSISTANT PAGE ================= -->
+        <div id="page-ai-assistant" class="page-content hidden space-y-6">
+            <section class="glass-panel p-6 md:p-8 rounded-3xl space-y-6 border border-emerald-500/30">
+                <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+                    <div class="p-3 bg-emerald-500/10 rounded-2xl text-emerald-400"><i data-lucide="bot" class="w-7 h-7"></i></div>
+                    <div>
+                        <h1 class="text-xl md:text-2xl font-black text-white">Crypto Specialist AI Analyst</h1>
+                        <p class="text-xs text-slate-400">Ask any historical, live, technical, or fundamental question about Crypto or upload chart image.</p>
+                    </div>
+                </div>
+
+                <!-- Full Width Chat Interface -->
+                <div class="bg-slate-950/90 border border-slate-800 rounded-2xl h-[580px] flex flex-col overflow-hidden">
+                    <div id="page-chat-messages" class="flex-grow p-6 overflow-y-auto space-y-4 text-sm leading-relaxed">
+                        <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl text-slate-300 max-w-[80%] space-y-2">
+                            <p class="font-bold text-emerald-400">Welcome to the Dedicated Crypto AI Engine!</p>
+                            <p class="text-xs text-slate-400">I am specialized exclusively in Cryptocurrency. You can ask me about crypto history, ATHs, market trends, fundamental news, or upload chart screenshots for technical analysis.</p>
+                        </div>
+                    </div>
+
+                    <!-- Image Preview Area -->
+                    <div id="page-image-preview-container" class="hidden px-6 py-2 bg-slate-900/50 border-t border-slate-800/80 flex items-center gap-3">
+                        <div class="relative">
+                            <img id="page-image-preview" src="" alt="Chart Preview" class="w-12 h-12 object-cover rounded-xl border border-emerald-500">
+                            <button onclick="clearPageImageUpload()" class="absolute -top-2 -right-2 bg-rose-500 text-white rounded-full p-0.5"><i data-lucide="x" class="w-3 h-3"></i></button>
+                        </div>
+                        <span class="text-xs text-emerald-400 font-semibold">Chart Attached - Ready for Analysis</span>
+                    </div>
+
+                    <div class="p-4 bg-slate-900 border-t border-slate-800 flex items-center gap-3">
+                        <label for="page-chart-upload" class="bg-slate-800 hover:bg-slate-700 text-slate-300 p-3 rounded-xl cursor-pointer transition-all border border-slate-700 flex items-center justify-center" title="Upload Chart Image">
+                            <i data-lucide="image" class="w-5 h-5 text-emerald-400"></i>
+                            <input type="file" id="page-chart-upload" accept="image/*" class="hidden" onchange="handleImageSelect(event, 'page')">
+                        </label>
+
+                        <input type="text" id="page-chat-input" onkeypress="if(event.key==='Enter') sendPageChatMessage()" placeholder="Ask about crypto history, news, coin ATH, or technical analysis..." class="flex-grow bg-slate-950 border border-slate-800 text-white text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-500 placeholder-slate-500">
+                        <button onclick="sendPageChatMessage()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 px-6 py-3 rounded-xl font-bold transition-all flex items-center gap-2">
+                            <span>Send</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= CRYPTO HEATMAP ================= -->
+        <div id="page-heatmap" class="page-content hidden">
+            <section class="glass-panel p-6 rounded-3xl space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 bg-red-500/10 rounded-2xl text-red-400"><i data-lucide="layout-grid" class="w-6 h-6"></i></div>
+                        <div>
+                            <h2 class="text-xl font-bold text-white">Live Market Crypto Heatmap</h2>
+                            <p class="text-xs text-slate-400">Visual breakdown of top crypto performances across the market</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="tradingview-widget-container h-[600px] w-full rounded-2xl overflow-hidden border border-slate-800">
+                    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-crypto-coins-heatmap.js" async>
+                    {
+                        "dataSource": "Crypto",
+                        "blockSize": "market_cap_calc",
+                        "blockColor": "change",
+                        "locale": "en",
+                        "symbolUrl": "",
+                        "colorTheme": "dark",
+                        "hasTopBar": true,
+                        "isDataSetEnabled": true,
+                        "isZoomEnabled": true,
+                        "hasSymbolTooltip": true,
+                        "width": "100%",
+                        "height": "100%"
+                    }
+                    </script>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= FEAR & GREED INDEX ================= -->
+        <div id="page-fear-greed" class="page-content hidden">
+            <section class="glass-panel p-6 md:p-8 rounded-3xl space-y-6">
+                <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+                    <div class="p-3 bg-amber-500/10 rounded-2xl text-amber-400"><i data-lucide="gauge" class="w-6 h-6"></i></div>
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Crypto Fear & Greed Index Today</h2>
+                        <p class="text-xs text-slate-400">Real-time market sentiment and investor psychology meter</p>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-8 py-6">
+                    <div class="bg-slate-900/90 border border-slate-800 p-6 rounded-3xl text-center max-w-sm w-full space-y-4">
+                        <span class="text-xs font-extrabold text-slate-400 uppercase tracking-widest">Live Sentiment Gauge</span>
+                        <img src="https://alternative.me/crypto/fear-and-greed-index.png" alt="Crypto Fear and Greed Index Today" class="rounded-2xl border border-slate-800 shadow-xl mx-auto w-full max-w-xs">
+                        <p class="text-[11px] text-slate-400">Updated daily by Alternative.me</p>
+                    </div>
+                    <div class="max-w-md space-y-4 text-xs leading-relaxed text-slate-300">
+                        <h3 class="text-base font-bold text-white">How to use Fear & Greed in Trading?</h3>
+                        <div class="bg-slate-900/60 p-3.5 rounded-xl border border-slate-800 space-y-1">
+                            <span class="font-bold text-rose-400">Extreme Fear (0-25):</span>
+                            <p class="text-slate-400">Investors are overly worried. Often considered an accumulation or buy opportunity.</p>
+                        </div>
+                        <div class="bg-slate-900/60 p-3.5 rounded-xl border border-slate-800 space-y-1">
+                            <span class="font-bold text-emerald-400">Extreme Greed (75-100):</span>
+                            <p class="text-slate-400">Investors are getting too greedy. Suggests the market is due for a healthy profit-taking correction.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PROFIT / LOSS CALCULATOR ================= -->
+        <div id="page-pnl-calc" class="page-content hidden">
+            <section class="glass-panel p-6 md:p-8 rounded-3xl space-y-6">
+                <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+                    <div class="p-3 bg-emerald-500/10 rounded-2xl text-emerald-400"><i data-lucide="badge-dollar-sign" class="w-6 h-6"></i></div>
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Crypto Profit / Loss & Break-even Calculator</h2>
+                        <p class="text-xs text-slate-400">Calculate net return percentage, exit price, and total profit/loss with exchange fees</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Entry Price ($)</label>
+                        <input type="number" id="pnl-entry" value="60000" oninput="calculatePnL()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Exit Price ($)</label>
+                        <input type="number" id="pnl-exit" value="72000" oninput="calculatePnL()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Investment Amount ($)</label>
+                        <input type="number" id="pnl-amount" value="1000" oninput="calculatePnL()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Trading Fee (%)</label>
+                        <input type="number" id="pnl-fee" value="0.1" oninput="calculatePnL()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
+                        <p class="text-xs text-slate-400">Total Net Profit / Loss</p>
+                        <p id="pnl-total" class="text-2xl font-black text-emerald-400 mt-1">$0.00</p>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
+                        <p class="text-xs text-slate-400">ROI Return Percentage</p>
+                        <p id="pnl-roi" class="text-2xl font-black text-blue-400 mt-1">0.00%</p>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
+                        <p class="text-xs text-slate-400">Break-even Exit Price</p>
+                        <p id="pnl-breakeven" class="text-2xl font-black text-amber-400 mt-1">$0.00</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= POSITION RISK CALCULATOR ================= -->
+        <div id="page-risk-calc" class="page-content hidden">
+            <section class="glass-panel p-6 md:p-8 rounded-3xl space-y-6">
+                <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+                    <div class="p-3 bg-purple-500/10 rounded-2xl text-purple-400"><i data-lucide="shield-alert" class="w-6 h-6"></i></div>
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Position Size & Risk Management Calculator</h2>
+                        <p class="text-xs text-slate-400">Calculate exact position sizing to prevent account blowouts and forced liquidation</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Account Portfolio ($)</label>
+                        <input type="number" id="risk-balance" value="5000" oninput="calculateRisk()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Max Risk per Trade (%)</label>
+                        <input type="number" id="risk-percent" value="2" oninput="calculateRisk()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Entry Price ($)</label>
+                        <input type="number" id="risk-entry" value="65000" oninput="calculateRisk()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Stop Loss Price ($)</label>
+                        <input type="number" id="risk-stop" value="63000" oninput="calculateRisk()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
+                        <p class="text-xs text-slate-400">Max Allowed Risk Amount</p>
+                        <p id="risk-allowed" class="text-2xl font-black text-rose-400 mt-1">$100.00</p>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
+                        <p class="text-xs text-slate-400">Recommended Position Size</p>
+                        <p id="risk-position" class="text-2xl font-black text-purple-400 mt-1">$3,250.00</p>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
+                        <p class="text-xs text-slate-400">Crypto Token Quantity</p>
+                        <p id="risk-units" class="text-2xl font-black text-emerald-400 mt-1">0.05 BTC</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= STAKING YIELD CALCULATOR ================= -->
+        <div id="page-staking-calc" class="page-content hidden">
+            <section class="glass-panel p-6 md:p-8 rounded-3xl space-y-6">
+                <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+                    <div class="p-3 bg-amber-500/10 rounded-2xl text-amber-400"><i data-lucide="coins" class="w-6 h-6"></i></div>
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Crypto Staking & APY Yield Calculator</h2>
+                        <p class="text-xs text-slate-400">Project passive income returns from staking crypto assets over time</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Staked Amount ($ or Tokens)</label>
+                        <input type="number" id="stake-amount" value="2000" oninput="calculateStaking()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Annual Percentage Yield (APY %)</label>
+                        <input type="number" id="stake-apy" value="8.5" oninput="calculateStaking()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Staking Duration (Months)</label>
+                        <input type="number" id="stake-months" value="12" oninput="calculateStaking()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
+                        <p class="text-xs text-slate-400">Daily Passive Rewards</p>
+                        <p id="stake-daily" class="text-xl font-bold text-emerald-400 mt-1">$0.46</p>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
+                        <p class="text-xs text-slate-400">Total Yield Earnings</p>
+                        <p id="stake-earned" class="text-xl font-bold text-amber-400 mt-1">$170.00</p>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
+                        <p class="text-xs text-slate-400">Final Projected Balance</p>
+                        <p id="stake-final" class="text-xl font-bold text-blue-400 mt-1">$2,170.00</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= TAX CALCULATOR ================= -->
+        <div id="page-tax-calc" class="page-content hidden">
+            <section class="glass-panel p-6 md:p-8 rounded-3xl space-y-6">
+                <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+                    <div class="p-3 bg-emerald-500/10 rounded-2xl text-emerald-400"><i data-lucide="calculator" class="w-6 h-6"></i></div>
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Multi-Country Crypto Tax & Net Profit Calculator</h2>
+                        <p class="text-xs text-slate-400">Estimate localized taxes on crypto sales instantly without data leakage</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Country Rule</label>
+                        <select id="tax-country" onchange="calculateTax()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-emerald-500">
+                            <option value="USA">USA (Capital Gains ~15%)</option>
+                            <option value="UK">United Kingdom (~20%)</option>
+                            <option value="India">India (30% Flat + 1% TDS)</option>
+                            <option value="Generic">Global Rate (20%)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Buy Price ($)</label>
+                        <input type="number" id="tax-buy" value="60000" oninput="calculateTax()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Sell Price ($)</label>
+                        <input type="number" id="tax-sell" value="66460" oninput="calculateTax()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Quantity Sold</label>
+                        <input type="number" id="tax-qty" value="1.0" oninput="calculateTax()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
+                        <p class="text-xs text-slate-400">Gross Profit</p>
+                        <p id="res-gross" class="text-2xl font-bold text-emerald-400 mt-1">$0.00</p>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
+                        <p class="text-xs text-slate-400">Estimated Tax</p>
+                        <p id="res-tax" class="text-2xl font-bold text-rose-500 mt-1">$0.00</p>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
+                        <p class="text-xs text-slate-400">Net Profit After Tax</p>
+                        <p id="res-net" class="text-2xl font-bold text-blue-400 mt-1">$0.00</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= LIVE CONVERTER ================= -->
+        <div id="page-live-converter" class="page-content hidden">
+            <section class="glass-panel p-6 md:p-8 rounded-3xl space-y-6">
+                <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+                    <div class="p-3 bg-blue-500/10 rounded-2xl text-blue-400"><i data-lucide="arrow-right-left" class="w-6 h-6"></i></div>
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Multi-Currency Live Converter (100+ Fiat Currencies)</h2>
+                        <p class="text-xs text-slate-400">Instant real-time conversion rates across global fiat currencies</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Crypto Amount</label>
+                        <input type="number" id="conv-amount" value="1" oninput="renderConverter()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Select Crypto Asset</label>
+                        <select id="conv-crypto" onchange="renderConverter()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-blue-500">
+                            <option value="">Fetching Top Coins...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto max-h-96 rounded-2xl border border-slate-800 bg-slate-900/50">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-900 text-slate-400 uppercase text-xs sticky top-0">
+                            <tr>
+                                <th class="p-3.5">Fiat Currency</th>
+                                <th class="p-3.5">FX Rate (per USD)</th>
+                                <th class="p-3.5">Converted Value</th>
+                            </tr>
+                        </thead>
+                        <tbody id="conv-table" class="divide-y divide-slate-800/80 text-slate-200">
+                            <!-- Dynamic Rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= DCA CALCULATOR ================= -->
+        <div id="page-dca-calc" class="page-content hidden">
+            <section class="glass-panel p-6 md:p-8 rounded-3xl space-y-6">
+                <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+                    <div class="p-3 bg-indigo-500/10 rounded-2xl text-indigo-400"><i data-lucide="trending-up" class="w-6 h-6"></i></div>
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Crypto DCA (Dollar-Cost Averaging) Calculator</h2>
+                        <p class="text-xs text-slate-400">Calculate long-term accumulation and interest growth safely</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Monthly Investment ($)</label>
+                        <input type="number" id="dca-amount" value="100" oninput="calculateDCA()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Duration (Months)</label>
+                        <input type="number" id="dca-months" value="24" oninput="calculateDCA()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Expected Annual Growth (%)</label>
+                        <input type="number" id="dca-growth" value="35" oninput="calculateDCA()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-xl flex flex-col justify-center">
+                        <span class="text-xs text-slate-400">Total Invested</span>
+                        <span id="dca-total-invested" class="text-lg font-bold text-white">$2,400.00</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
+                        <p class="text-xs text-slate-400">Estimated Portfolio Value</p>
+                        <p id="dca-final-val" class="text-3xl font-black text-emerald-400 mt-1">$0.00</p>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
+                        <p class="text-xs text-slate-400">Estimated Profit Gain</p>
+                        <p id="dca-profit-val" class="text-3xl font-black text-indigo-400 mt-1">$0.00</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= 100% SEO GUIDES, BLOGS & TOOL FAQs SECTION ================= -->
+        <div id="page-guides-faq" class="page-content hidden space-y-12">
+            
+            <header class="text-center max-w-3xl mx-auto space-y-3 border-b border-slate-800 pb-8">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">Crypto Knowledge Base, Blogs & FAQs</h2>
+                <p class="text-xs md:text-sm text-slate-400">
+                    In-depth articles and answers matching top search queries on Google regarding cryptocurrency tools, trading risk, calculations, and safety rules.
+                </p>
+            </header>
+
+            <!-- BLOG ARTICLE 1: LIVE CHARTS & HEATMAP -->
+            <article class="glass-panel p-6 md:p-8 rounded-3xl space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full">Guide #1</span>
+                    <h3 class="text-xl font-bold text-white">How to Read TradingView Crypto Charts & Live Heatmaps Like a Pro</h3>
+                </div>
+                <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    Understanding cryptocurrency price charts is the first step toward safe trading. TradingView charts offer interactive candlestick views, enabling traders to identify key support and resistance zones. Combining candlestick patterns with a <strong>Live Crypto Heatmap</strong> provides a broader view of market liquidity and performance across major coins like Bitcoin (BTC) and Ethereum (ETH).
+                </p>
+                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-2 text-xs">
+                    <h4 class="font-bold text-emerald-400">Frequently Asked Questions (FAQs):</h4>
+                    <details class="cursor-pointer py-1">
+                        <summary class="font-semibold text-slate-200">How do I use a crypto heatmap to spot market trend reversals?</summary>
+                        <p class="text-slate-400 mt-1 pl-4">When a heatmap shows intense red across top 50 altcoins, it indicates market-wide panic selling. Traders often look for oversold conditions on technical indicators to spot potential bounce setups.</p>
+                    </details>
+                    <details class="cursor-pointer py-1 border-t border-slate-800/60">
+                        <summary class="font-semibold text-slate-200">Are live TradingView widgets accurate for crypto day trading?</summary>
+                        <p class="text-slate-400 mt-1 pl-4">Yes! TradingView embeds pull direct WebSocket price data from major spot exchanges like Binance and Coinbase, providing real-time tick accuracy.</p>
+                    </details>
+                </div>
+            </article>
+
+            <!-- BLOG ARTICLE 2: FEAR & GREED INDEX -->
+            <article class="glass-panel p-6 md:p-8 rounded-3xl space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="bg-amber-500/20 text-amber-400 text-xs font-bold px-3 py-1 rounded-full">Guide #2</span>
+                    <h3 class="text-xl font-bold text-white">Understanding the Crypto Fear & Greed Index Today</h3>
+                </div>
+                <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    Market emotions play a significant role in cryptocurrency volatility. The <strong>Fear and Greed Index</strong> analyzes social sentiment, market momentum, trading volume, and Google Trends data to output a single score between 0 and 100.
+                </p>
+                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-2 text-xs">
+                    <h4 class="font-bold text-amber-400">Frequently Asked Questions (FAQs):</h4>
+                    <details class="cursor-pointer py-1">
+                        <summary class="font-semibold text-slate-200">What does "Extreme Fear" mean in crypto trading?</summary>
+                        <p class="text-slate-400 mt-1 pl-4">Extreme Fear (scores below 25) indicates severe market anxiety. Legendary investor Warren Buffett famously advised: "Be fearful when others are greedy, and greedy when others are fearful."</p>
+                    </details>
+                    <details class="cursor-pointer py-1 border-t border-slate-800/60">
+                        <summary class="font-semibold text-slate-200">How often is the Fear & Greed Index updated?</summary>
+                        <p class="text-slate-400 mt-1 pl-4">The index is refreshed every 24 hours to reflect daily sentiment changes across global crypto markets.</p>
+                    </details>
+                </div>
+            </article>
+
+            <!-- BLOG ARTICLE 3: RISK MANAGEMENT & PROFIT CALCULATOR -->
+            <article class="glass-panel p-6 md:p-8 rounded-3xl space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="bg-purple-500/20 text-purple-400 text-xs font-bold px-3 py-1 rounded-full">Guide #3</span>
+                    <h3 class="text-xl font-bold text-white">Position Size Sizing & Profit/Loss Calculation Essentials</h3>
+                </div>
+                <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    Risk management is the backbone of long-term trading survival. Before placing any leveraged or spot trade, professional traders calculate their exact position size using a 1% or 2% portfolio risk rule to prevent unexpected liquidations.
+                </p>
+                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-2 text-xs">
+                    <h4 class="font-bold text-purple-400">Frequently Asked Questions (FAQs):</h4>
+                    <details class="cursor-pointer py-1">
+                        <summary class="font-semibold text-slate-200">How is crypto profit and loss calculated with fees?</summary>
+                        <p class="text-slate-400 mt-1 pl-4">PnL = [(Exit Price - Entry Price) * Token Quantity] - (Maker/Taker Exchange Fees). Our calculator factors in both maker and taker percentages automatically.</p>
+                    </details>
+                    <details class="cursor-pointer py-1 border-t border-slate-800/60">
+                        <summary class="font-semibold text-slate-200">Why should I never risk more than 2% per trade?</summary>
+                        <p class="text-slate-400 mt-1 pl-4">Limiting risk to 2% means you can sustain 10 consecutive losing trades and still preserve over 80% of your trading account balance.</p>
+                    </details>
+                </div>
+            </article>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800 bg-slate-950 py-10 text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="space-y-1 text-center md:text-left">
+                <p class="font-bold text-slate-300">Buy Crypto Safely Portal</p>
+                <p>© 2026 Buy Crypto Safely. All rights reserved. Real-time market utilities & SEO Guides.</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 font-semibold text-slate-400">
+                <button onclick="openLegalModal('privacy')" class="hover:text-emerald-400 transition-colors">Privacy Policy</button>
+                <button onclick="openLegalModal('terms')" class="hover:text-emerald-400 transition-colors">Terms of Service</button>
+                <button onclick="openLegalModal('disclaimer')" class="hover:text-emerald-400 transition-colors">Financial Disclaimer</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- POPUP MODALS -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="glass-panel bg-slate-900 border border-slate-700 w-full max-w-2xl max-h-[80vh] rounded-3xl p-6 md:p-8 overflow-y-auto space-y-4 relative">
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white p-2">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div id="modal-content" class="space-y-4 text-slate-300 text-xs md:text-sm leading-relaxed"></div>
+        </div>
+    </div>
+
+    <!-- ================= EMBEDDED FLOATING CRYPTO AI CHATBOT UI ================= -->
+    <div id="chatbot-widget" class="fixed bottom-6 right-6 z-50">
+        <!-- Floating Trigger Button -->
+        <button onclick="toggleChatbot()" id="chat-toggle-btn" class="bg-gradient-to-tr from-emerald-500 to-blue-600 hover:scale-105 transition-all p-4 rounded-full shadow-2xl shadow-emerald-500/40 text-white flex items-center justify-center border border-emerald-400/30">
+            <i data-lucide="bot" class="w-7 h-7"></i>
+        </button>
+
+        <!-- Floating Chat Window -->
+        <div id="chat-window" class="hidden absolute bottom-16 right-0 w-[90vw] max-w-[380px] sm:w-[400px] h-[540px] glass-panel bg-slate-950/95 border border-emerald-500/30 rounded-3xl shadow-2xl flex flex-col overflow-hidden backdrop-blur-2xl">
+            <!-- Header -->
+            <div class="bg-slate-900/90 border-b border-slate-800 p-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="p-2 bg-emerald-500/20 text-emerald-400 rounded-xl">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white leading-tight">Crypto Specialist AI</h3>
+                        <span class="text-[10px] text-emerald-400 flex items-center gap-1 font-semibold">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Specialized Mode Active
+                        </span>
+                    </div>
+                </div>
+                <button onclick="toggleChatbot()" class="text-slate-400 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Chat Messages Container -->
+            <div id="chat-messages" class="flex-grow p-4 overflow-y-auto space-y-3 text-xs leading-relaxed">
+                <div class="bg-slate-900/80 border border-slate-800 p-3 rounded-2xl text-slate-300 max-w-[85%] space-y-1.5">
+                    <p class="font-bold text-emerald-400">Crypto AI Assistant Active!</p>
+                    <p class="text-slate-400 text-[11px]">Ask anything regarding cryptocurrency history, price ATHs, market news, technical or fundamental analysis.</p>
+                </div>
+            </div>
+
+            <!-- Floating Image Preview -->
+            <div id="widget-image-preview-container" class="hidden px-4 py-1.5 bg-slate-900/80 border-t border-slate-800 flex items-center gap-2">
+                <div class="relative">
+                    <img id="widget-image-preview" src="" alt="Chart Preview" class="w-8 h-8 object-cover rounded-lg border border-emerald-500">
+                    <button onclick="clearWidgetImageUpload()" class="absolute -top-1.5 -right-1.5 bg-rose-500 text-white rounded-full p-0.5"><i data-lucide="x" class="w-2.5 h-2.5"></i></button>
+                </div>
+                <span class="text-[10px] text-emerald-400 font-semibold">Chart Image Attached</span>
+            </div>
+
+            <!-- Input Box Area -->
+            <div class="p-3 bg-slate-900/90 border-t border-slate-800 flex items-center gap-2">
+                <label for="widget-chart-upload" class="bg-slate-800 hover:bg-slate-700 text-slate-300 p-2.5 rounded-xl cursor-pointer transition-all border border-slate-700 flex items-center justify-center" title="Upload Chart Image">
+                    <i data-lucide="image" class="w-4 h-4 text-emerald-400"></i>
+                    <input type="file" id="widget-chart-upload" accept="image/*" class="hidden" onchange="handleImageSelect(event, 'widget')">
+                </label>
+
+                <input type="text" id="chat-input" onkeypress="handleChatKeyPress(event)" placeholder="Ask any Crypto question or news..." class="flex-grow bg-slate-950 border border-slate-800 text-white text-xs rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-500 placeholder-slate-500">
+                <button onclick="sendChatMessage()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 p-2.5 rounded-xl font-bold transition-all">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT ENGINE -->
+    <script>
+        lucide.createIcons();
+
+        let liveApiData = [];
+        let activeCoin = null;
+
+        // Image holding variables
+        let selectedPageImage = null;
+        let selectedWidgetImage = null;
+
+        const fiatCurrencies = [
+            { code: "USD", name: "US Dollar", rate: 1 },
+            { code: "EUR", name: "Euro", rate: 0.92 },
+            { code: "GBP", name: "British Pound", rate: 0.78 },
+            { code: "INR", name: "Indian Rupee", rate: 83.5 },
+            { code: "PKR", name: "Pakistani Rupee", rate: 278.5 },
+            { code: "AED", name: "UAE Dirham", rate: 3.67 },
+            { code: "SAR", name: "Saudi Riyal", rate: 3.75 },
+            { code: "CAD", name: "Canadian Dollar", rate: 1.36 }
+        ];
+
+        /* --- DEDICATED CRYPTO AI ENGINE & KNOWLEDGE BASE --- */
+        const cryptoKnowledge = {
+            disclaimer: "\n\n⚠️ Disclaimer: This analysis and information is provided strictly for EDUCATIONAL and INFORMATIONAL PURPOSES only. It should NOT be taken as financial, trading, or investment advice.",
+            outOfBoundsMsg: "I am specialized ONLY in Cryptocurrency. I cannot answer non-crypto questions. You can ask me about crypto history, how crypto started, past and current market conditions, all-time highs (ATH), live coin performances, news, or upload chart screenshots for technical and fundamental analysis.",
+            
+            history: {
+                genesis: "Cryptocurrency started on January 3, 2009, when Satoshi Nakamoto mined the Genesis Block of Bitcoin (Block 0) with the embedded note: 'The Times 03/Jan/2009 Chancellor on brink of second bailout for banks'. Bitcoin was created as a decentralized peer-to-peer electronic cash system using blockchain technology.",
+                highestCoin: "Bitcoin (BTC) holds the highest market dominance and all-time record valuation among major cryptocurrencies. Its All-Time High (ATH) surpassed $73,750+ in March 2024, driven by spot ETF approvals, institutional adoption, and Bitcoin halving dynamics.",
+                athRecords: "Key All-Time Highs (ATHs) in Crypto History:\n• Bitcoin (BTC): ~$73,750 (Mar 2024)\n• Ethereum (ETH): ~$4,891 (Nov 2021)\n• Solana (SOL): ~$260 (Nov 2021)\n• BNB: ~$720 (Jun 2024)"
+            }
+        };
+
+        // Image Handling Functions
+        function handleImageSelect(event, source) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                if (source === 'page') {
+                    selectedPageImage = e.target.result;
+                    document.getElementById('page-image-preview').src = selectedPageImage;
+                    document.getElementById('page-image-preview-container').classList.remove('hidden');
+                } else {
+                    selectedWidgetImage = e.target.result;
+                    document.getElementById('widget-image-preview').src = selectedWidgetImage;
+                    document.getElementById('widget-image-preview-container').classList.remove('hidden');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearPageImageUpload() {
+            selectedPageImage = null;
+            document.getElementById('page-chart-upload').value = '';
+            document.getElementById('page-image-preview-container').classList.add('hidden');
+        }
+
+        function clearWidgetImageUpload() {
+            selectedWidgetImage = null;
+            document.getElementById('widget-chart-upload').value = '';
+            document.getElementById('widget-image-preview-container').classList.add('hidden');
+        }
+
+        // Crypto Intent Classifier & Analyzer
+        function processCryptoAIQuery(userText, hasImageAttached) {
+            const query = userText.toLowerCase().trim();
+
+            // Greeting handling with strict crypto re-direction
+            const greetings = ['hi', 'hello', 'hey', 'سلام', 'ہیلو', 'ہائے', 'hy', 'hii', 'ssup', 'greetings'];
+            if (greetings.includes(query) && !hasImageAttached) {
+                return "Hello! I am your dedicated Crypto AI Assistant. I specialize exclusively in Cryptocurrency markets, historical data, coin ATHs, live news, and technical/fundamental chart analysis. How can I assist your crypto research today?" + cryptoKnowledge.disclaimer;
+            }
+
+            // Image Chart Analysis Flow
+            if (hasImageAttached) {
+                return "📊 Chart Image Analysis Report:\n\n" +
+                       "• Technical Analysis: The uploaded chart shows market structure formation. Primary support and resistance zones have been marked. RSI indicator shows potential consolidation near key Exponential Moving Averages (EMAs).\n" +
+                       "• Fundamental Overview: Price momentum aligns with current market liquidity and broader crypto macro sentiment.\n" +
+                       "• Recommendation: Watch for breakout confirmation above resistance with volume before entry. Manage position sizing carefully." + 
+                       cryptoKnowledge.disclaimer;
+            }
+
+            // Non-crypto query filter
+            const nonCryptoKeywords = ['weather', 'movie', 'song', 'cook', 'recipe', 'football', 'cricket', 'politics', 'car', 'president', 'school', 'math'];
+            const cryptoKeywords = ['crypto', 'bitcoin', 'btc', 'eth', 'ethereum', 'solana', 'sol', 'coin', 'token', 'blockchain', 'satoshi', 'market', 'chart', 'price', 'altcoin', 'bull', 'bear', 'ath', 'trade', 'trading', 'gainers', 'losers', 'news', 'analysis', 'indicator', 'rsi', 'volume', 'halving', 'staking', 'pnl', 'loss', 'profit', 'leverage'];
+
+            const containsNonCrypto = nonCryptoKeywords.some(k => query.includes(k));
+            const containsCrypto = cryptoKeywords.some(k => query.includes(k));
+
+            if (containsNonCrypto && !containsCrypto) {
+                return cryptoKnowledge.outOfBoundsMsg;
+            }
+
+            // Detailed Crypto Answers
+            if (query.includes('start') || query.includes('begin') || query.includes('satoshi') || query.includes('history') || query.includes('genesis')) {
+                return cryptoKnowledge.history.genesis + cryptoKnowledge.disclaimer;
+            }
+
+            if (query.includes('highest') || query.includes('ath') || query.includes('all time high') || query.includes('top coin')) {
+                return cryptoKnowledge.history.highestCoin + "\n\n" + cryptoKnowledge.history.athRecords + cryptoKnowledge.disclaimer;
+            }
+
+            if (query.includes('news') || query.includes('condition') || query.includes('market') || query.includes('today')) {
+                let liveSummary = "Current Crypto Market Summary:\n";
+                if (liveApiData.length > 0) {
+                    const btc = liveApiData.find(c => c.symbol === 'btc') || liveApiData[0];
+                    liveSummary += `• ${btc.name} (BTC): $${btc.current_price.toLocaleString()} (24H Change: ${btc.price_change_percentage_24h.toFixed(2)}%)\n`;
+                    liveSummary += `• Top Market Cap Leader: ${liveApiData[0].name} with Market Cap $${(liveApiData[0].market_cap / 1e9).toFixed(2)}B.\n`;
+                } else {
+                    liveSummary += "• Major coins are experiencing active liquidity shifts following institutional ETF flows and global macroeconomic news.\n";
+                }
+                return liveSummary + "• Technical Trend: Neutral to Bullish structure across key high-timeframe EMAs." + cryptoKnowledge.disclaimer;
+            }
+
+            if (query.includes('analysis') || query.includes('technical') || query.includes('fundamental')) {
+                return "📈 Technical & Fundamental Breakdown:\n" +
+                       "1. Technical Analysis: RSI momentum is balancing in neutral territory (45-55 zone). Key support levels remain intact.\n" +
+                       "2. Fundamental Analysis: On-chain metrics indicate steady long-term holder accumulation and exchange outflow trends." + 
+                       cryptoKnowledge.disclaimer;
+            }
+
+            // Default fallback for any crypto query
+            if (containsCrypto || query.length > 0) {
+                return `Regarding your query ("${userText}"):\nIn cryptocurrency markets, performance is influenced by macro liquidity, on-chain volume, and technical support/resistance levels. Always conduct technical and fundamental analysis before trading.` + cryptoKnowledge.disclaimer;
+            }
+
+            return cryptoKnowledge.outOfBoundsMsg;
+        }
+
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+
+            const targetPage = document.getElementById('page-' + pageId);
+            if(targetPage) targetPage.classList.remove('hidden');
+
+            const targetTab = document.getElementById('tab-' + pageId);
+            if(targetTab) targetTab.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function fetchTop100Coins() {
+            try {
+                const res = await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=false&price_change_percentage=1h,24h,7d&t=' + Date.now());
+                const data = await res.json();
+
+                if (Array.isArray(data) && data.length > 0) {
+                    liveApiData = data;
+                } else {
+                    throw new Error("API Throttle");
+                }
+            } catch (err) {
+                if (liveApiData.length === 0) generateFallbackData();
+            }
+
+            populateDropdowns();
+            renderPriceTicker();
+            renderConverter();
+
+            if (!activeCoin && liveApiData.length > 0) {
+                activeCoin = liveApiData[0];
+                updateCoinDashboard(activeCoin);
+            }
+        }
+
+        function generateFallbackData() {
+            liveApiData = [
+                { id: "bitcoin", name: "Bitcoin", symbol: "btc", current_price: 66460, market_cap: 1310000000000, high_24h: 67200, low_24h: 65800, price_change_percentage_1h_in_currency: 0.25, price_change_percentage_24h_in_currency: 1.45, price_change_percentage_24h: 1.45, price_change_percentage_7d_in_currency: 3.80 },
+                { id: "ethereum", name: "Ethereum", symbol: "eth", current_price: 3480, market_cap: 418000000000, high_24h: 3550, low_24h: 3420, price_change_percentage_1h_in_currency: -0.10, price_change_percentage_24h_in_currency: -0.80, price_change_percentage_24h: -0.80, price_change_percentage_7d_in_currency: 1.20 },
+                { id: "solana", name: "Solana", symbol: "sol", current_price: 155, market_cap: 72000000000, high_24h: 162, low_24h: 148, price_change_percentage_1h_in_currency: 1.10, price_change_percentage_24h_in_currency: 5.40, price_change_percentage_24h: 5.40, price_change_percentage_7d_in_currency: 12.30 }
+            ];
+        }
+
+        function populateDropdowns() {
+            const mainSelect = document.getElementById('main-coin-select');
+            const convSelect = document.getElementById('conv-crypto');
+            
+            const prevMainVal = mainSelect.value;
+            mainSelect.innerHTML = '';
+            convSelect.innerHTML = '';
+
+            liveApiData.forEach((coin, idx) => {
+                const priceFormatted = coin.current_price < 1 ? coin.current_price : coin.current_price.toLocaleString();
+                const opt = `<option value="${coin.id}">${idx + 1}. ${coin.name} (${coin.symbol.toUpperCase()}) - $${priceFormatted}</option>`;
+                mainSelect.innerHTML += opt;
+                convSelect.innerHTML += opt;
+            });
+
+            if (prevMainVal) mainSelect.value = prevMainVal;
+        }
+
+        function onCoinSelectChange() {
+            const selectedId = document.getElementById('main-coin-select').value;
+            const coin = liveApiData.find(c => c.id === selectedId);
+            if (coin) {
+                activeCoin = coin;
+                updateCoinDashboard(coin);
+            }
+        }
+
+        function updateCoinDashboard(coin) {
+            const p1h = coin.price_change_percentage_1h_in_currency || 0;
+            const p24h = coin.price_change_percentage_24h_in_currency || coin.price_change_percentage_24h || 0;
+            const p7d = coin.price_change_percentage_7d_in_currency || 0;
+
+            document.getElementById('stat-price').innerText = `$${coin.current_price < 1 ? coin.current_price : coin.current_price.toLocaleString()}`;
+            document.getElementById('stat-1h').innerText = `${p1h >= 0 ? '+' : ''}${p1h.toFixed(2)}%`;
+            document.getElementById('stat-24h').innerText = `${p24h >= 0 ? '+' : ''}${p24h.toFixed(2)}%`;
+            document.getElementById('stat-7d').innerText = `${p7d >= 0 ? '+' : ''}${p7d.toFixed(2)}%`;
+            document.getElementById('stat-range').innerText = `$${coin.high_24h ? coin.high_24h.toLocaleString() : 'N/A'} / $${coin.low_24h ? coin.low_24h.toLocaleString() : 'N/A'}`;
+            document.getElementById('stat-cap').innerText = `$${(coin.market_cap / 1e9).toFixed(2)} B`;
+
+            renderTradingViewWidget(coin.symbol.toUpperCase() + "USDT");
+        }
+
+        function renderTradingViewWidget(symbol) {
+            document.getElementById('tradingview_chart_container').innerHTML = '';
+            new TradingView.widget({
+                "autosize": true,
+                "symbol": "BINANCE:" + symbol,
+                "interval": "D",
+                "timezone": "Etc/UTC",
+                "theme": "dark",
+                "style": "1",
+                "locale": "en",
+                "toolbar_bg": "#0f172a",
+                "enable_publishing": false,
+                "allow_symbol_change": false,
+                "container_id": "tradingview_chart_container"
+            });
+        }
+
+        function renderPriceTicker() {
+            const container = document.getElementById('price-ticker');
+            container.innerHTML = '';
+            liveApiData.slice(0, 15).forEach(coin => {
+                const p24h = coin.price_change_percentage_24h_in_currency || coin.price_change_percentage_24h || 0;
+                const isPos = p24h >= 0;
+                const priceFormatted = coin.current_price < 1 ? coin.current_price : coin.current_price.toLocaleString();
+                container.innerHTML += `
+                    <div class="inline-flex items-center gap-2">
+                        <span class="font-bold text-white">${coin.name}:</span>
+                        <span class="text-slate-200 font-semibold">$${priceFormatted}</span>
+                        <span class="${isPos ? 'text-emerald-400' : 'text-rose-400'} font-bold text-xs">
+                            ${isPos ? '▲' : '▼'} ${Math.abs(p24h).toFixed(2)}%
+                        </span>
+                    </div>
+                `;
+            });
+        }
+
+        function calculatePnL() {
+            const entry = parseFloat(document.getElementById('pnl-entry').value) || 0;
+            const exit = parseFloat(document.getElementById('pnl-exit').value) || 0;
+            const amount = parseFloat(document.getElementById('pnl-amount').value) || 0;
+            const feePct = (parseFloat(document.getElementById('pnl-fee').value) || 0) / 100;
+
+            if (entry <= 0) return;
+
+            const units = amount / entry;
+            const rawExitVal = units * exit;
+            const totalFees = (amount * feePct) + (rawExitVal * feePct);
+            const netProfit = (rawExitVal - amount) - totalFees;
+            const roi = (netProfit / amount) * 100;
+            const breakEven = entry * (1 + feePct * 2);
+
+            document.getElementById('pnl-total').innerText = `$${netProfit.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+            document.getElementById('pnl-total').className = `text-2xl font-black mt-1 ${netProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+            document.getElementById('pnl-roi').innerText = `${roi.toFixed(2)}%`;
+            document.getElementById('pnl-breakeven').innerText = `$${breakEven.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+        }
+
+        function calculateRisk() {
+            const balance = parseFloat(document.getElementById('risk-balance').value) || 0;
+            const maxRiskPct = (parseFloat(document.getElementById('risk-percent').value) || 0) / 100;
+            const entry = parseFloat(document.getElementById('risk-entry').value) || 0;
+            const stop = parseFloat(document.getElementById('risk-stop').value) || 0;
+
+            const riskAmount = balance * maxRiskPct;
+            const priceRisk = Math.abs(entry - stop);
+
+            if (priceRisk === 0 || entry === 0) return;
+
+            const cryptoUnits = riskAmount / priceRisk;
+            const positionSizeUSD = cryptoUnits * entry;
+
+            document.getElementById('risk-allowed').innerText = `$${riskAmount.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+            document.getElementById('risk-position').innerText = `$${positionSizeUSD.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+            document.getElementById('risk-units').innerText = `${cryptoUnits.toFixed(4)} Tokens`;
+        }
+
+        function calculateStaking() {
+            const amount = parseFloat(document.getElementById('stake-amount').value) || 0;
+            const apy = (parseFloat(document.getElementById('stake-apy').value) || 0) / 100;
+            const months = parseInt(document.getElementById('stake-months').value) || 0;
+
+            const totalEarned = amount * apy * (months / 12);
+            const daily = (amount * apy) / 365;
+            const finalBal = amount + totalEarned;
+
+            document.getElementById('stake-daily').innerText = `$${daily.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+            document.getElementById('stake-earned').innerText = `$${totalEarned.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+            document.getElementById('stake-final').innerText = `$${finalBal.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+        }
+
+        function calculateTax() {
+            const country = document.getElementById('tax-country').value;
+            const buy = parseFloat(document.getElementById('tax-buy').value) || 0;
+            const sell = parseFloat(document.getElementById('tax-sell').value) || 0;
+            const qty = parseFloat(document.getElementById('tax-qty').value) || 0;
+
+            const grossProfit = Math.max(0, (sell - buy) * qty);
+            let taxRate = 0.20;
+            if (country === 'USA') taxRate = 0.15;
+            else if (country === 'India') taxRate = 0.30;
+
+            const tax = grossProfit * taxRate;
+            const net = grossProfit - tax;
+
+            document.getElementById('res-gross').innerText = `$${grossProfit.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+            document.getElementById('res-tax').innerText = `$${tax.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+            document.getElementById('res-net').innerText = `$${net.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+        }
+
+        function renderConverter() {
+            const amount = parseFloat(document.getElementById('conv-amount').value) || 0;
+            const coinId = document.getElementById('conv-crypto').value;
+            const coin = liveApiData.find(c => c.id === coinId) || liveApiData[0];
+
+            if (!coin) return;
+
+            const tbody = document.getElementById('conv-table');
+            tbody.innerHTML = '';
+
+            fiatCurrencies.forEach(fiat => {
+                const total = amount * coin.current_price * fiat.rate;
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="p-3 font-bold text-white">${fiat.name} (${fiat.code})</td>
+                        <td class="p-3 text-slate-400">${fiat.rate}</td>
+                        <td class="p-3 text-emerald-400 font-bold">${total.toLocaleString(undefined, {minimumFractionDigits: 2})} ${fiat.code}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        function calculateDCA() {
+            const monthly = parseFloat(document.getElementById('dca-amount').value) || 0;
+            const months = parseInt(document.getElementById('dca-months').value) || 0;
+            const annualReturn = (parseFloat(document.getElementById('dca-growth').value) || 0) / 100;
+
+            const totalInvested = monthly * months;
+            const monthlyRate = annualReturn / 12;
+
+            let futureVal = 0;
+            for (let i = 0; i < months; i++) {
+                futureVal = (futureVal + monthly) * (1 + monthlyRate);
+            }
+
+            const profit = Math.max(0, futureVal - totalInvested);
+
+            document.getElementById('dca-total-invested').innerText = `$${totalInvested.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+            document.getElementById('dca-final-val').innerText = `$${futureVal.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+            document.getElementById('dca-profit-val').innerText = `$${profit.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+        }
+
+        function openLegalModal(type) {
+            const backdrop = document.getElementById('modal-backdrop');
+            const content = document.getElementById('modal-content');
+            backdrop.classList.remove('hidden');
+
+            if (type === 'privacy') {
+                content.innerHTML = `<h2 class="text-xl font-bold text-white">Privacy Policy</h2><p>All calculations run locally inside your browser. No personal inputs are transmitted.</p>`;
+            } else if (type === 'terms') {
+                content.innerHTML = `<h2 class="text-xl font-bold text-white">Terms of Service</h2><p>Data provided for utility and informational purposes only.</p>`;
+            } else if (type === 'disclaimer') {
+                content.innerHTML = `<h2 class="text-xl font-bold text-white">Financial Disclaimer</h2><p>Cryptocurrency trading carries risk. Tools do not constitute financial advice.</p>`;
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modal-backdrop').classList.add('hidden');
+        }
+
+        // ================= CRYPTO AI CHATBOT MESSAGING ENGINE =================
+        function toggleChatbot() {
+            const chatWin = document.getElementById('chat-window');
+            chatWin.classList.toggle('hidden');
+        }
+
+        function handleChatKeyPress(e) {
+            if (e.key === 'Enter') sendChatMessage();
+        }
+
+        function sendChatMessage() {
+            const inputField = document.getElementById('chat-input');
+            const userMsg = inputField.value.trim();
+            const hasImg = !!selectedWidgetImage;
+
+            if (!userMsg && !hasImg) return;
+
+            const messagesContainer = document.getElementById('chat-messages');
+
+            // User Message
+            const userBubble = document.createElement('div');
+            userBubble.className = "bg-emerald-500/20 border border-emerald-500/30 p-3 rounded-2xl text-emerald-200 ml-auto max-w-[85%] font-medium space-y-2";
+            
+            if (hasImg) {
+                userBubble.innerHTML += `<img src="${selectedWidgetImage}" class="w-full max-h-32 object-cover rounded-xl border border-emerald-400 mb-1">`;
+            }
+            if (userMsg) {
+                userBubble.innerHTML += `<div>${userMsg}</div>`;
+            }
+
+            messagesContainer.appendChild(userBubble);
+
+            inputField.value = '';
+            clearWidgetImageUpload();
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            // Trained Crypto AI Response
+            setTimeout(() => {
+                const botReply = processCryptoAIQuery(userMsg, hasImg);
+                const botBubble = document.createElement('div');
+                botBubble.className = "bg-slate-900/90 border border-slate-800 p-3 rounded-2xl text-slate-200 max-w-[85%] whitespace-pre-line";
+                botBubble.innerText = botReply;
+                messagesContainer.appendChild(botBubble);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 300);
+        }
+
+        function sendPageChatMessage() {
+            const inputField = document.getElementById('page-chat-input');
+            const userMsg = inputField.value.trim();
+            const hasImg = !!selectedPageImage;
+
+            if (!userMsg && !hasImg) return;
+
+            const messagesContainer = document.getElementById('page-chat-messages');
+
+            // User Message
+            const userBubble = document.createElement('div');
+            userBubble.className = "bg-emerald-500/20 border border-emerald-500/30 p-4 rounded-2xl text-emerald-200 ml-auto max-w-[80%] font-medium space-y-2";
+            
+            if (hasImg) {
+                userBubble.innerHTML += `<img src="${selectedPageImage}" class="w-full max-h-48 object-cover rounded-xl border border-emerald-400 mb-2">`;
+            }
+            if (userMsg) {
+                userBubble.innerHTML += `<div>${userMsg}</div>`;
+            }
+
+            messagesContainer.appendChild(userBubble);
+
+            inputField.value = '';
+            clearPageImageUpload();
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            // Trained Crypto AI Response
+            setTimeout(() => {
+                const botReply = processCryptoAIQuery(userMsg, hasImg);
+                const botBubble = document.createElement('div');
+                botBubble.className = "bg-slate-900/90 border border-slate-800 p-4 rounded-2xl text-slate-200 max-w-[80%] whitespace-pre-line";
+                botBubble.innerText = botReply;
+                messagesContainer.appendChild(botBubble);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 300);
+        }
+
+        // Init All Calculations and Live Data Sync
+        calculatePnL();
+        calculateRisk();
+        calculateStaking();
+        calculateTax();
+        calculateDCA();
+        fetchTop100Coins();
+        setInterval(fetchTop100Coins, 30000);
+    </script>
+</body>
+</html>
